@@ -2,7 +2,7 @@
 
 This is the [CIP-26](https://cips.cardano.org/cip/CIP-0026) off-chain metadata registry for the Cardano **mainnet**, maintained by the Cardano Foundation.
 
-> **Registering testnet metadata?** This registry is mainnet-only. For assets that exist on the public testnets (e.g. preview and preprod), use the [metadata-registry-testnet](https://github.com/input-output-hk/metadata-registry-testnet). See [Network environments](#network-environments) for how to query testnet metadata.
+> **Registering testnet metadata?** This registry is mainnet-only. For assets that exist on the public testnets (e.g. preview and preprod), use the [metadata-registry-testnet](https://github.com/cardano-foundation/cardano-token-registry). See [Network environments](#network-environments) for how to query testnet metadata.
 
 ## Background
 
@@ -25,7 +25,7 @@ The Cardano Foundation operates a Token Metadata Server for both mainnet and pre
 | Network | Base URL | OpenAPI docs | CIP-26 source |
 | --- | --- | --- | --- |
 | Mainnet | `https://tokens.cardano.org` | `https://tokens.cardano.org/apidocs` | this repository ([cardano-token-registry](https://github.com/cardano-foundation/cardano-token-registry)) |
-| Preprod | `https://preprod.tokens.cardano.org` | `https://preprod.tokens.cardano.org/apidocs` | [metadata-registry-testnet](https://github.com/input-output-hk/metadata-registry-testnet) |
+| Preprod | `https://preprod.tokens.cardano.org` | `https://preprod.tokens.cardano.org/apidocs` | [metadata-registry-testnet](https://github.com/cardano-foundation/cardano-token-registry) |
 
 Both instances expose the same API v2 endpoints, so you can query testnet metadata by reusing the same requests against the `https://preprod.tokens.cardano.org` base URL. A single subject can be looked up at:
 
@@ -37,7 +37,7 @@ The API documentation and the source code for the server implementation are avai
 
 Use of the `https://tokens.cardano.org/metadata` API is subject to the [API Terms of Use](API_Terms_of_Use.md).
 
-For a broader walkthrough of querying token metadata across networks, see the [Cardano Developer Portal — Token Registry guide](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry/).
+For a broader walkthrough of querying token metadata across networks, see the [Cardano Developer Portal — Token Registry guide](https://developers.cardano.org/docs/developers/curriculum/native-tokens/metadata-registry/#cip-26-the-off-chain-metadata-registry).
 
 ## How to register
 
@@ -79,6 +79,6 @@ For a comprehensive description of all fields and how to generate them, see [off
 - [CIP-26 — Cardano Off-Chain Metadata](https://cips.cardano.org/cip/CIP-0026)
 - [CIP-68 — Datum Metadata Standard](https://cips.cardano.org/cip/CIP-0068)
 - [offchain-metadata-tools](https://github.com/input-output-hk/offchain-metadata-tools) — server implementation and tooling
-- [metadata-registry-testnet (IOHK)](https://github.com/input-output-hk/metadata-registry-testnet) — testnet off-chain metadata
-- [Cardano Developer Portal — Token Registry](https://developers.cardano.org/docs/native-tokens/token-registry/cardano-token-registry/)
+- [metadata-registry-testnet](https://github.com/cardano-foundation/metadata-registry-testnet) — testnet off-chain metadata
+- [Cardano Developer Portal — Token Registry](https://developers.cardano.org/docs/developers/curriculum/native-tokens/metadata-registry/#cip-26-the-off-chain-metadata-registry)
 - [Registry Wiki](https://github.com/cardano-foundation/cardano-token-registry/wiki)
