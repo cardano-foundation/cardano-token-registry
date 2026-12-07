@@ -82,3 +82,5 @@ For a comprehensive description of all fields and how to generate them, see [off
 - [metadata-registry-testnet](https://github.com/cardano-foundation/metadata-registry-testnet) — testnet off-chain metadata
 - [Cardano Developer Portal — Token Registry](https://developers.cardano.org/docs/developers/curriculum/native-tokens/metadata-registry/#cip-26-the-off-chain-metadata-registry)
 - [Registry Wiki](https://github.com/cardano-foundation/cardano-token-registry/wiki)
+
+<!-- CI trigger test: safe to ignore, will be closed -->
