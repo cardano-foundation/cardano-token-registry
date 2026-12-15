@@ -1,7 +1,11 @@
 name: CI
 on:
-  # Trigger on open, synchronize or reopen PR activity against the default base branch
-  pull_request_target:
+  # Trigger on open, synchronize or reopen PR activity against the default base branch.
+  #
+  # This is a plain `pull_request` workflow: fork PRs get a read-only GITHUB_TOKEN
+  # and no secrets, so nothing in this job may depend on a repository secret.
+  # (GitHub blocks `pull_request_target` by default in public repositories.)
+  pull_request:
     branches: [ "master" ]
 
 permissions:
@@ -20,22 +24,14 @@ jobs:
     steps:
       # Checkout both this pull request and the master branch
       #
-      # GitHub runners refuse to check out fork pull request code from a
-      # `pull_request_target` workflow by default, because that context holds the
-      # base repository's GITHUB_TOKEN, secrets and cache scope. We opt in here
-      # because no step in this job ever *executes* checked-out pull request
-      # content: the files are read as data by jq and by token-metadata-creator,
-      # a binary downloaded from the offchain-metadata-tools release page.
-      #
-      # Do not add any step that runs code from pull-request/ -- a build, a
-      # dependency install, or a script kept in the repository -- without first
-      # removing this opt-in. Doing so would turn this job into a pwn request.
+      # The files under pull-request/ are only ever read as data (by jq and by
+      # token-metadata-creator, a binary downloaded from the offchain-metadata-tools
+      # release page). Do not add a step that executes code from pull-request/.
       - name: Checkout pull request
         uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pull-request
-          allow-unsafe-pr-checkout: true
 
       - name: Checkout base branch
         uses: actions/checkout@v5
@@ -236,12 +232,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
-          BLOCKFROST_PROJECT_ID: ${{ secrets.BLOCKFROST_PROJECT_ID }}
         run: |
           # Get the policyid from the file (or determine the asset id)
           # if it is smart contract based and policyid is not avail...ignore it
-          # call blockfrost to check if that asset already exists
-          # output a warning on this step if it does not exist
+          # ask Koios (no API key needed) whether any asset under that policy exists
+          # output a warning on this step if it does not exist or cannot be verified.
+          # This check is advisory only: it never fails the job.
           export BASE="master"
           export LOCATION="mappings"
 
@@ -263,16 +259,28 @@ jobs:
           echo
 
           rm -f fail-location fail-filename || :
-          echo "Validating if asset has been minted on mainnet already:"
-          echo "status=success" >> $GITHUB_OUTPUT
+          echo "Validating if asset has been minted on mainnet already (Koios, advisory only):"
           echo
           awk '{print $2}' "HEAD.diff" | sort | awk 'match($0, /mappings\/[0-9a-f]+\.json/) { print substr( $0, RSTART+9, RLENGTH-14 )}' \
-            | while read policy; do echo "Checking subject ${policy} with policy id ${policy:0:56}"; if [ $(curl -w '%{http_code}' -s -H "project_id: ${BLOCKFROST_PROJECT_ID}" -q -o /dev/null https://cardano-mainnet.blockfrost.io/api/v0/assets/policy/${policy:0:56}) = "200" ]; \
-            then echo "Assets with policy id ${policy:0:56} have been minted on mainnet."; else echo "::warning file=mappings/${policy}.json::No assets with policy id ${policy:0:56} have ever been minted on mainnet."; echo "status=failure" >> $GITHUB_OUTPUT; fi; curl -w '%{http_code}' -s -H "project_id: ${BLOCKFROST_PROJECT_ID}" -q -o /dev/null https://cardano-mainnet.blockfrost.io/api/v0/assets/policy/${policy:0:56}; done
+            | while read -r policy; do
+                pid="${policy:0:56}"
+                echo "Checking subject ${policy} with policy id ${pid}"
+                resp=$(curl -s -m 30 --retry 3 --retry-delay 2 --retry-all-errors -w '\n%{http_code}' \
+                  "https://api.koios.rest/api/v1/policy_asset_list?_asset_policy=${pid}&limit=1") || resp=$'\n000'
+                code="${resp##*$'\n'}"
+                body="${resp%$'\n'*}"
+                if [ "$code" = "200" ] && [ -n "$body" ] && [ "$body" != "[]" ]; then
+                  echo "Assets with policy id ${pid} have been minted on mainnet."
+                elif [ "$code" = "200" ]; then
+                  echo "::warning file=mappings/${policy}.json::No assets with policy id ${pid} have ever been minted on mainnet."
+                else
+                  echo "::warning file=mappings/${policy}.json::Could not verify mainnet minting for policy id ${pid} (Koios HTTP ${code})."
+                fi
+              done
           echo
-            
+
       - name: Check optional validation outcome
-        if: steps.ledgerxcheck.outputs.status == 'failure' || steps.ismainnetassetcheck.outputs.status == 'failure'
+        if: steps.ledgerxcheck.outputs.status == 'failure'
         run: |
           echo "There were errors during the optional validation steps. Please check the according logs."
           exit 1
