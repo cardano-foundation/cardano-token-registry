@@ -1,0 +1,53 @@
+{
+    "decimals": {
+        "sequenceNumber": 0,
+        "signatures": [
+            {
+                "publicKey": "3593734308619ed0848b46b7ec38155fe6d3c34cf5e2d0badbeef0116b09fd65",
+                "signature": "24e9d5732218b4e6c520fb708b1e4fd94b38ac39f3b4dd854f6337dfc3212c4e86e06ed98dd1ac4ef90362534b94defc1fe306a9d5df8f56ede635e07709b60e"
+            }
+        ],
+        "value": 0
+    },
+    "description": {
+        "sequenceNumber": 0,
+        "signatures": [
+            {
+                "publicKey": "3593734308619ed0848b46b7ec38155fe6d3c34cf5e2d0badbeef0116b09fd65",
+                "signature": "4003472c667e7a59ab432e128ad5490311d3e4886d336d303440c1f9e49e2371ad6decadc96a298446c0d8dc6cf19653c6eed937fa63ba2b4b44c244e983ba05"
+            }
+        ],
+        "value": "Utility token of the DotZero Decentralized Name System."
+    },
+    "name": {
+        "sequenceNumber": 0,
+        "signatures": [
+            {
+                "publicKey": "3593734308619ed0848b46b7ec38155fe6d3c34cf5e2d0badbeef0116b09fd65",
+                "signature": "a82a3ecd35a1a3f7c1a567a43d31376bf8d64b0f4f92bfc30fc7ae33c38ca56dc170bfd8c5b16dc5763a61dfbc2ace4d59a68e927baca333ab52361d237a6f02"
+            }
+        ],
+        "value": "DotZero"
+    },
+    "subject": "f28ed493521dfe8badcf5aceb4c741c903f88d64438c95cb766a628b444e53",
+    "ticker": {
+        "sequenceNumber": 0,
+        "signatures": [
+            {
+                "publicKey": "3593734308619ed0848b46b7ec38155fe6d3c34cf5e2d0badbeef0116b09fd65",
+                "signature": "063fe0aba57ef8339e39983c894cf28dea9f7d7febc592f3b0a5e698b2e591fd5457884c9b485911ccae27efbf985ea16d66af34a4efc6ad6e50a8f8b8702806"
+            }
+        ],
+        "value": "DNS"
+    },
+    "url": {
+        "sequenceNumber": 0,
+        "signatures": [
+            {
+                "publicKey": "3593734308619ed0848b46b7ec38155fe6d3c34cf5e2d0badbeef0116b09fd65",
+                "signature": "6a4a4df0742982f1889a94c992ec39e8ff0beca3466aa0cfd246d46de35c88ab8f2f4b1f961cd657b7dde7b8d674c773ff826fb849414925d9468645cc79b703"
+            }
+        ],
+        "value": "https://d0.to"
+    }
+}
